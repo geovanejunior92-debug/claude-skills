@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efeito vidro: demonstração</title>
+<link rel="stylesheet" href="efeito-vidro.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(circle at 18% 22%, #e11d2e 0 16%, transparent 34%),
+      radial-gradient(circle at 80% 30%, #2563eb 0 18%, transparent 38%),
+      radial-gradient(circle at 50% 85%, #f59e0b 0 16%, transparent 36%),
+      #0b0b0f;
+  }
+  main { max-width: 960px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .cartao { padding: 28px; min-height: 180px; }
+  h2 { font-size: 20px; margin-bottom: 8px; }
+  p { font-size: 15px; line-height: 1.5; }
+  code { font-size: 13px; }
+  .claro { color: #15151a; }
+  nav { max-width: 420px; margin: 28px auto 0; padding: 12px 24px; display: flex; justify-content: space-between; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="efeito-vidro cartao" id="padrao">
+    <h2>Padrão</h2>
+    <p>Vidro fosco escuro. <code>.efeito-vidro</code></p>
+  </section>
+  <section class="efeito-vidro efeito-vidro--claro cartao claro" id="claro">
+    <h2>Claro</h2>
+    <p>Para fundo claro. <code>.efeito-vidro--claro</code></p>
+  </section>
+  <section class="efeito-vidro efeito-vidro--liquido cartao" id="liquido">
+    <h2>Líquido</h2>
+    <p>Com brilho na borda e reflexo. <code>.efeito-vidro--liquido</code></p>
+  </section>
+</main>
+<nav class="efeito-vidro efeito-vidro--liquido efeito-vidro--pilula" id="pilula">
+  <span>Início</span><span>Agenda</span><span>Perfil</span>
+</nav>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* efeito-vidro.css: vidro para web, sem dependência.
+   Uso: <div class="efeito-vidro">...</div>
+   Variantes: .efeito-vidro--claro  .efeito-vidro--liquido  .efeito-vidro--pilula
+   Ajuste por variável, no próprio elemento ou no :root:
+     --ev-fundo  --ev-borda  --ev-desfoque  --ev-saturacao  --ev-raio  --ev-solido */
+
+.efeito-vidro {
+  --ev-fundo: rgba(16, 16, 20, 0.45);
+  --ev-borda: rgba(255, 255, 255, 0.14);
+  --ev-desfoque: 20px;
+  --ev-saturacao: 160%;
+  --ev-raio: 24px;
+  --ev-solido: #16161a; /* usado quando o navegador não desfoca */
+
+  background: var(--ev-fundo);
+  border: 1px solid var(--ev-borda);
+  border-radius: var(--ev-raio);
+  -webkit-backdrop-filter: blur(var(--ev-desfoque)) saturate(var(--ev-saturacao));
+  backdrop-filter: blur(var(--ev-desfoque)) saturate(var(--ev-saturacao));
+}
+
+.efeito-vidro--claro {
+  --ev-fundo: rgba(255, 255, 255, 0.55);
+  --ev-borda: rgba(255, 255, 255, 0.6);
+  --ev-solido: #f4f4f6;
+}
+
+.efeito-vidro--pilula {
+  --ev-raio: 999px;
+}
+
+/* Brilho na borda e reflexo no topo: dá a aparência de vidro líquido.
+   Não há refração de verdade na web; ela só existe nativa, no iOS 26+. */
+.efeito-vidro--liquido {
+  --ev-desfoque: 14px;
+  --ev-saturacao: 190%;
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.efeito-vidro--liquido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+/* Conteúdo sempre acima do reflexo */
+.efeito-vidro--liquido > * {
+  position: relative;
+}
+
+/* Navegador sem desfoque: painel sólido, para o texto continuar legível */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .efeito-vidro {
+    background: var(--ev-solido);
+  }
+}
+
+/* Quem pediu menos transparência no sistema recebe painel sólido */
+@media (prefers-reduced-transparency: reduce) {
+  .efeito-vidro {
+    background: var(--ev-solido);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .efeito-vidro--liquido::before {
+    display: none;
+  }
+}

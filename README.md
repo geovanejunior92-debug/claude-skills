@@ -1,6 +1,6 @@
 # claude-skills
 
-As 124 skills que rodam no meu Claude Code e no Codex a partir da mesma pasta. Uma skill aqui é um `SKILL.md` com instruções em linguagem natural, às vezes acompanhado de scripts, referências e templates. O agente lê a descrição, decide que aquela skill serve pro pedido, e segue o arquivo em vez de improvisar.
+As 127 skills que rodam no meu Claude Code e no Codex a partir da mesma pasta. Uma skill aqui é um `SKILL.md` com instruções em linguagem natural, às vezes acompanhado de scripts, referências e templates. O agente lê a descrição, decide que aquela skill serve pro pedido, e segue o arquivo em vez de improvisar.
 
 Não é biblioteca nem framework: é conhecimento operacional versionado. O valor está no que cada `SKILL.md` decidiu *não* deixar a critério do modelo.
 
@@ -33,7 +33,7 @@ skills/<nome>/assets/          templates, fontes, exemplos
 
 ## Catálogo
 
-### Vídeo e mídia (17)
+### Vídeo e mídia (18)
 
 | Skill | O que faz |
 |---|---|
@@ -54,6 +54,7 @@ skills/<nome>/assets/          templates, fontes, exemplos
 | [`remotion-saas`](skills/remotion-saas/) | Build an app with Remotion |
 | [`remotion-studio`](skills/remotion-studio/) | Preview a Remotion video |
 | [`remotion-upgrade`](skills/remotion-upgrade/) | Upgrade Remotion, and related packages |
+| [`voicestudio`](skills/voicestudio/) | Locução e narração em português geradas no próprio Mac, sem nuvem e sem conta |
 
 ### Marketing, vendas e conteúdo (49)
 
@@ -119,7 +120,7 @@ skills/<nome>/assets/          templates, fontes, exemplos
 | [`writing-skills`](skills/writing-skills/) | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
 | [`impeccable`](skills/impeccable/) | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract,… |
 
-### Design e frontend (8)
+### Design e frontend (9)
 
 | Skill | O que faz |
 |---|---|
@@ -131,8 +132,9 @@ skills/<nome>/assets/          templates, fontes, exemplos
 | [`web-design-guidelines`](skills/web-design-guidelines/) | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "c… |
 | [`behavioral-design`](skills/behavioral-design/) | Applies behavioral psychology and behavioral economics to product and UX design. Use when a designer, PM, researcher, or design manager wants to di… |
 | [`lean-build`](skills/lean-build/) | Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an… |
+| [`efeito-vidro`](skills/efeito-vidro/) | Aplica o efeito vidro (glassmorphism, liquid glass) em sites e apps: CSS para a web e componente para Expo |
 
-### Engenharia e processo (24)
+### Engenharia e processo (25)
 
 | Skill | O que faz |
 |---|---|
@@ -160,6 +162,7 @@ skills/<nome>/assets/          templates, fontes, exemplos
 | [`vercel-react-best-practices`](skills/vercel-react-best-practices/) | React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring Re… |
 | [`vercel-react-native-skills`](skills/vercel-react-native-skills/) | React Native Skills |
 | [`vercel-react-view-transitions`](skills/vercel-react-view-transitions/) | Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and… |
+| [`ruflo`](skills/ruflo/) | Orquestrador de enxames de agentes (antigo Claude Flow), instalado só sob demanda |
 
 ### Economia de token (Caveman) (14)
 

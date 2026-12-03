@@ -363,6 +363,12 @@ the live log immediately before writing back and merge any entries that
 appeared since the snapshot, then verify the post-write header count equals
 the live pre-write count minus exactly the number of archived entries.
 
+A generator that renders both destinations gives each output an independent
+copy of the header or a fresh buffer, never a shared mutable string: the
+selection can be right and the rendering still corrupt. Validate membership
+as well as counts: each archived ID appears exactly once in the archive and
+zero times in the active log. Keep the backup until both checks pass.
+
 ## Log Structure
 
 ```markdown
@@ -431,6 +437,13 @@ creation: load `references/skill-authoring.md` first and follow its editing
 and staging rules. If an observation reveals a principle that applies to
 skills generally, propose it for the cross-cutting principles file (see the
 same reference).
+
+A permanent behavior preference (not a fact about the user or project) goes
+in two places: memory keeps the why and the history, the instruction file
+(CLAUDE.md or the environment's equivalent) holds the executable rule. Memory
+alone documents the preference without applying it. Before writing, translate
+the user's vocabulary ("activate this skill") into the system's real mechanism
+and confirm the translation with them, because it changes where the rule goes.
 
 ## Quick Reference
 
